@@ -1,0 +1,1808 @@
+<html lang="vi"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Trắc nghiệm: Hạng của ma trận – Phương pháp DUYMT</title>
+    <!-- MathJax -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async=""></script>
+    <style>body { margin: 0; }</style><style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+            color: #1e2a3e;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 20px 25px 35px;
+        }
+        h1 {
+            font-size: 1.9rem;
+            background: linear-gradient(135deg, #0b3b5f, #1b7b9e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-top: 0;
+            margin-bottom: 0.25rem;
+        }
+        .sub {
+            color: #2c5f8a;
+            border-left: 4px solid #2c7da0;
+            padding-left: 15px;
+            margin: 10px 0 25px 0;
+            font-style: italic;
+        }
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            gap: 12px;
+        }
+        .stats {
+            background: #e9f0f5;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        button {
+            background: #1e6f5c;
+            border: none;
+            color: white;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        button:hover {
+            background: #0e5a49;
+            transform: translateY(-1px);
+        }
+        .btn-reset {
+            background: #c44536;
+        }
+        .btn-reset:hover {
+            background: #a53426;
+        }
+        .question-card {
+            background: #ffffff;
+            border-radius: 24px;
+            margin-bottom: 28px;
+            padding: 18px 22px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+            border: 1px solid #e2edf2;
+            transition: 0.1s;
+        }
+        .question-header {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .q-num {
+            background: #2c7da0;
+            color: white;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+        }
+        .q-level {
+            font-size: 0.7rem;
+            background: #dee2e6;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .q-level.easy { background: #d4edda; color: #155724; }
+        .q-level.medium { background: #fff3cd; color: #856404; }
+        .q-level.hard { background: #f8d7da; color: #721c24; }
+        .q-level.theory { background: #d1ecf1; color: #0c5460; }
+
+        .question-text {
+            font-size: 1rem;
+            font-weight: 500;
+            margin: 12px 0 14px;
+            line-height: 1.45;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 12px 0 12px;
+            padding-left: 8px;
+        }
+        .option {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 18px;
+            transition: background 0.1s;
+            background: #fafcff;
+        }
+        .option:hover {
+            background: #ecf5f9;
+        }
+        input[type="radio"] {
+            margin-top: 4px;
+            transform: scale(1.05);
+            accent-color: #1e6f5c;
+        }
+        .feedback {
+            margin-top: 15px;
+            padding: 12px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: none;
+            border-left: 5px solid;
+            background: #fefcf5;
+        }
+        .feedback.correct {
+            display: block;
+            background: #e3f5ec;
+            border-left-color: #2b8c5e;
+            color: #145c33;
+        }
+        .feedback.wrong {
+            display: block;
+            background: #ffeae9;
+            border-left-color: #c13b2b;
+            color: #9b2c1f;
+        }
+        .feedback .ans {
+            font-weight: 800;
+        }
+        .tip {
+            margin-top: 8px;
+            font-style: italic;
+            font-size: 0.85rem;
+            background: #fff6df;
+            padding: 5px 10px;
+            border-radius: 14px;
+            color: #865d0e;
+        }
+        hr {
+            margin: 15px 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, #cbdde6, transparent);
+        }
+        footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #5e7e9a;
+        }
+        @media (max-width: 650px) {
+            .container { padding: 15px; }
+            .question-card { padding: 15px; }
+        }
+    </style>
+<style type="text/css">.CtxtMenu_InfoClose {  top:.2em; right:.2em;}
+.CtxtMenu_InfoContent {  overflow:auto; text-align:left; font-size:80%;  padding:.4em .6em; border:1px inset; margin:1em 0px;  max-height:20em; max-width:30em; background-color:#EEEEEE;  white-space:normal;}
+.CtxtMenu_Info.CtxtMenu_MousePost {outline:none;}
+.CtxtMenu_Info {  position:fixed; left:50%; width:auto; text-align:center;  border:3px outset; padding:1em 2em; background-color:#DDDDDD;  color:black;  cursor:default; font-family:message-box; font-size:120%;  font-style:normal; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 15px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius:15px;               /* Safari and Chrome */  -moz-border-radius:15px;                  /* Firefox */  -khtml-border-radius:15px;                /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */  filter:progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color="gray", Positive="true"); /* IE */}
+</style><style type="text/css">.CtxtMenu_MenuClose {  position:absolute;  cursor:pointer;  display:inline-block;  border:2px solid #AAA;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  font-family: "Courier New", Courier;  font-size:24px;  color:#F0F0F0}
+.CtxtMenu_MenuClose span {  display:block; background-color:#AAA; border:1.5px solid;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  line-height:0;  padding:8px 0 6px     /* may need to be browser-specific */}
+.CtxtMenu_MenuClose:hover {  color:white!important;  border:2px solid #CCC!important}
+.CtxtMenu_MenuClose:hover span {  background-color:#CCC!important}
+.CtxtMenu_MenuClose:hover:focus {  outline:none}
+</style><style type="text/css">.CtxtMenu_Menu {  position:absolute;  background-color:white;  color:black;  width:auto; padding:5px 0px;  border:1px solid #CCCCCC; margin:0; cursor:default;  font: menu; text-align:left; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 5px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius: 5px;             /* Safari and Chrome */  -moz-border-radius: 5px;                /* Firefox */  -khtml-border-radius: 5px;              /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */}
+.CtxtMenu_MenuItem {  padding: 1px 2em;  background:transparent;}
+.CtxtMenu_MenuArrow {  position:absolute; right:.5em; padding-top:.25em; color:#666666;  font-family: null; font-size: .75em}
+.CtxtMenu_MenuActive .CtxtMenu_MenuArrow {color:white}
+.CtxtMenu_MenuArrow.CtxtMenu_RTL {left:.5em; right:auto}
+.CtxtMenu_MenuCheck {  position:absolute; left:.7em;  font-family: null}
+.CtxtMenu_MenuCheck.CtxtMenu_RTL { right:.7em; left:auto }
+.CtxtMenu_MenuRadioCheck {  position:absolute; left: .7em;}
+.CtxtMenu_MenuRadioCheck.CtxtMenu_RTL {  right: .7em; left:auto}
+.CtxtMenu_MenuInputBox {  padding-left: 1em; right:.5em; color:#666666;  font-family: null;}
+.CtxtMenu_MenuInputBox.CtxtMenu_RTL {  left: .1em;}
+.CtxtMenu_MenuComboBox {  left:.1em; padding-bottom:.5em;}
+.CtxtMenu_MenuSlider {  left: .1em;}
+.CtxtMenu_SliderValue {  position:absolute; right:.1em; padding-top:.25em; color:#333333;  font-size: .75em}
+.CtxtMenu_SliderBar {  outline: none; background: #d3d3d3}
+.CtxtMenu_MenuLabel {  padding: 1px 2em 3px 1.33em;  font-style:italic}
+.CtxtMenu_MenuRule {  border-top: 1px solid #DDDDDD;  margin: 4px 3px;}
+.CtxtMenu_MenuDisabled {  color:GrayText}
+.CtxtMenu_MenuActive {  background-color: #606872;  color: white;}
+.CtxtMenu_MenuDisabled:focus {  background-color: #E8E8E8}
+.CtxtMenu_MenuLabel:focus {  background-color: #E8E8E8}
+.CtxtMenu_ContextMenu:focus {  outline:none}
+.CtxtMenu_ContextMenu .CtxtMenu_MenuItem:focus {  outline:none}
+.CtxtMenu_SelectionMenu {  position:relative; float:left;  border-bottom: none; -webkit-box-shadow:none; -webkit-border-radius:0px; }
+.CtxtMenu_SelectionItem {  padding-right: 1em;}
+.CtxtMenu_Selection {  right: 40%; width:50%; }
+.CtxtMenu_SelectionBox {  padding: 0em; max-height:20em; max-width: none;  background-color:#FFFFFF;}
+.CtxtMenu_SelectionDivider {  clear: both; border-top: 2px solid #000000;}
+.CtxtMenu_Menu .CtxtMenu_MenuClose {  top:-10px; left:-10px}
+</style><style id="MJX-CHTML-styles">
+mjx-container[jax="CHTML"] {
+  line-height: 0;
+}
+
+mjx-container [space="1"] {
+  margin-left: .111em;
+}
+
+mjx-container [space="2"] {
+  margin-left: .167em;
+}
+
+mjx-container [space="3"] {
+  margin-left: .222em;
+}
+
+mjx-container [space="4"] {
+  margin-left: .278em;
+}
+
+mjx-container [space="5"] {
+  margin-left: .333em;
+}
+
+mjx-container [rspace="1"] {
+  margin-right: .111em;
+}
+
+mjx-container [rspace="2"] {
+  margin-right: .167em;
+}
+
+mjx-container [rspace="3"] {
+  margin-right: .222em;
+}
+
+mjx-container [rspace="4"] {
+  margin-right: .278em;
+}
+
+mjx-container [rspace="5"] {
+  margin-right: .333em;
+}
+
+mjx-container [size="s"] {
+  font-size: 70.7%;
+}
+
+mjx-container [size="ss"] {
+  font-size: 50%;
+}
+
+mjx-container [size="Tn"] {
+  font-size: 60%;
+}
+
+mjx-container [size="sm"] {
+  font-size: 85%;
+}
+
+mjx-container [size="lg"] {
+  font-size: 120%;
+}
+
+mjx-container [size="Lg"] {
+  font-size: 144%;
+}
+
+mjx-container [size="LG"] {
+  font-size: 173%;
+}
+
+mjx-container [size="hg"] {
+  font-size: 207%;
+}
+
+mjx-container [size="HG"] {
+  font-size: 249%;
+}
+
+mjx-container [width="full"] {
+  width: 100%;
+}
+
+mjx-box {
+  display: inline-block;
+}
+
+mjx-block {
+  display: block;
+}
+
+mjx-itable {
+  display: inline-table;
+}
+
+mjx-row {
+  display: table-row;
+}
+
+mjx-row > * {
+  display: table-cell;
+}
+
+mjx-mtext {
+  display: inline-block;
+}
+
+mjx-mstyle {
+  display: inline-block;
+}
+
+mjx-merror {
+  display: inline-block;
+  color: red;
+  background-color: yellow;
+}
+
+mjx-mphantom {
+  visibility: hidden;
+}
+
+_::-webkit-full-page-media, _:future, :root mjx-container {
+  will-change: opacity;
+}
+
+mjx-assistive-mml {
+  position: absolute !important;
+  top: 0px;
+  left: 0px;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 1px 0px 0px 0px !important;
+  border: 0px !important;
+  display: block !important;
+  width: auto !important;
+  overflow: hidden !important;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+mjx-assistive-mml[display="block"] {
+  width: 100% !important;
+}
+
+mjx-math {
+  display: inline-block;
+  text-align: left;
+  line-height: 0;
+  text-indent: 0;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 100%;
+  font-size-adjust: none;
+  letter-spacing: normal;
+  border-collapse: collapse;
+  word-wrap: normal;
+  word-spacing: normal;
+  white-space: nowrap;
+  direction: ltr;
+  padding: 1px 0;
+}
+
+mjx-container[jax="CHTML"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="CHTML"][display="true"][width="full"] {
+  display: flex;
+}
+
+mjx-container[jax="CHTML"][display="true"] mjx-math {
+  padding: 0;
+}
+
+mjx-container[jax="CHTML"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="CHTML"][justify="right"] {
+  text-align: right;
+}
+
+mjx-mrow {
+  display: inline-block;
+  text-align: left;
+}
+
+mjx-mo {
+  display: inline-block;
+  text-align: left;
+}
+
+mjx-stretchy-h {
+  display: inline-table;
+  width: 100%;
+}
+
+mjx-stretchy-h > * {
+  display: table-cell;
+  width: 0;
+}
+
+mjx-stretchy-h > * > mjx-c {
+  display: inline-block;
+  transform: scalex(1.0000001);
+}
+
+mjx-stretchy-h > * > mjx-c::before {
+  display: inline-block;
+  width: initial;
+}
+
+mjx-stretchy-h > mjx-ext {
+  /* IE */ overflow: hidden;
+  /* others */ overflow: clip visible;
+  width: 100%;
+}
+
+mjx-stretchy-h > mjx-ext > mjx-c::before {
+  transform: scalex(500);
+}
+
+mjx-stretchy-h > mjx-ext > mjx-c {
+  width: 0;
+}
+
+mjx-stretchy-h > mjx-beg > mjx-c {
+  margin-right: -.1em;
+}
+
+mjx-stretchy-h > mjx-end > mjx-c {
+  margin-left: -.1em;
+}
+
+mjx-stretchy-v {
+  display: inline-block;
+}
+
+mjx-stretchy-v > * {
+  display: block;
+}
+
+mjx-stretchy-v > mjx-beg {
+  height: 0;
+}
+
+mjx-stretchy-v > mjx-end > mjx-c {
+  display: block;
+}
+
+mjx-stretchy-v > * > mjx-c {
+  transform: scaley(1.0000001);
+  transform-origin: left center;
+  overflow: hidden;
+}
+
+mjx-stretchy-v > mjx-ext {
+  display: block;
+  height: 100%;
+  box-sizing: border-box;
+  border: 0px solid transparent;
+  /* IE */ overflow: hidden;
+  /* others */ overflow: visible clip;
+}
+
+mjx-stretchy-v > mjx-ext > mjx-c::before {
+  width: initial;
+  box-sizing: border-box;
+}
+
+mjx-stretchy-v > mjx-ext > mjx-c {
+  transform: scaleY(500) translateY(.075em);
+  overflow: visible;
+}
+
+mjx-mark {
+  display: inline-block;
+  height: 0px;
+}
+
+mjx-c {
+  display: inline-block;
+}
+
+mjx-utext {
+  display: inline-block;
+  padding: .75em 0 .2em 0;
+}
+
+mjx-mtable {
+  display: inline-block;
+  text-align: center;
+  vertical-align: .25em;
+  position: relative;
+  box-sizing: border-box;
+  border-spacing: 0;
+  border-collapse: collapse;
+}
+
+mjx-mstyle[size="s"] mjx-mtable {
+  vertical-align: .354em;
+}
+
+mjx-labels {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+mjx-table {
+  display: inline-block;
+  vertical-align: -.5ex;
+  box-sizing: border-box;
+}
+
+mjx-table > mjx-itable {
+  vertical-align: middle;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+mjx-labels > mjx-itable {
+  position: absolute;
+  top: 0;
+}
+
+mjx-mtable[justify="left"] {
+  text-align: left;
+}
+
+mjx-mtable[justify="right"] {
+  text-align: right;
+}
+
+mjx-mtable[justify="left"][side="left"] {
+  padding-right: 0 ! important;
+}
+
+mjx-mtable[justify="left"][side="right"] {
+  padding-left: 0 ! important;
+}
+
+mjx-mtable[justify="right"][side="left"] {
+  padding-right: 0 ! important;
+}
+
+mjx-mtable[justify="right"][side="right"] {
+  padding-left: 0 ! important;
+}
+
+mjx-mtable[align] {
+  vertical-align: baseline;
+}
+
+mjx-mtable[align="top"] > mjx-table {
+  vertical-align: top;
+}
+
+mjx-mtable[align="bottom"] > mjx-table {
+  vertical-align: bottom;
+}
+
+mjx-mtable[side="right"] mjx-labels {
+  min-width: 100%;
+}
+
+mjx-mtr {
+  display: table-row;
+  text-align: left;
+}
+
+mjx-mtr[rowalign="top"] > mjx-mtd {
+  vertical-align: top;
+}
+
+mjx-mtr[rowalign="center"] > mjx-mtd {
+  vertical-align: middle;
+}
+
+mjx-mtr[rowalign="bottom"] > mjx-mtd {
+  vertical-align: bottom;
+}
+
+mjx-mtr[rowalign="baseline"] > mjx-mtd {
+  vertical-align: baseline;
+}
+
+mjx-mtr[rowalign="axis"] > mjx-mtd {
+  vertical-align: .25em;
+}
+
+mjx-mtd {
+  display: table-cell;
+  text-align: center;
+  padding: .215em .4em;
+}
+
+mjx-mtd:first-child {
+  padding-left: 0;
+}
+
+mjx-mtd:last-child {
+  padding-right: 0;
+}
+
+mjx-mtable > * > mjx-itable > *:first-child > mjx-mtd {
+  padding-top: 0;
+}
+
+mjx-mtable > * > mjx-itable > *:last-child > mjx-mtd {
+  padding-bottom: 0;
+}
+
+mjx-tstrut {
+  display: inline-block;
+  height: 1em;
+  vertical-align: -.25em;
+}
+
+mjx-labels[align="left"] > mjx-mtr > mjx-mtd {
+  text-align: left;
+}
+
+mjx-labels[align="right"] > mjx-mtr > mjx-mtd {
+  text-align: right;
+}
+
+mjx-mtd[extra] {
+  padding: 0;
+}
+
+mjx-mtd[rowalign="top"] {
+  vertical-align: top;
+}
+
+mjx-mtd[rowalign="center"] {
+  vertical-align: middle;
+}
+
+mjx-mtd[rowalign="bottom"] {
+  vertical-align: bottom;
+}
+
+mjx-mtd[rowalign="baseline"] {
+  vertical-align: baseline;
+}
+
+mjx-mtd[rowalign="axis"] {
+  vertical-align: .25em;
+}
+
+mjx-mn {
+  display: inline-block;
+  text-align: left;
+}
+
+mjx-mi {
+  display: inline-block;
+  text-align: left;
+}
+
+mjx-c::before {
+  display: block;
+  width: 0;
+}
+
+.MJX-TEX {
+  font-family: MJXZERO, MJXTEX;
+}
+
+.TEX-B {
+  font-family: MJXZERO, MJXTEX-B;
+}
+
+.TEX-I {
+  font-family: MJXZERO, MJXTEX-I;
+}
+
+.TEX-MI {
+  font-family: MJXZERO, MJXTEX-MI;
+}
+
+.TEX-BI {
+  font-family: MJXZERO, MJXTEX-BI;
+}
+
+.TEX-S1 {
+  font-family: MJXZERO, MJXTEX-S1;
+}
+
+.TEX-S2 {
+  font-family: MJXZERO, MJXTEX-S2;
+}
+
+.TEX-S3 {
+  font-family: MJXZERO, MJXTEX-S3;
+}
+
+.TEX-S4 {
+  font-family: MJXZERO, MJXTEX-S4;
+}
+
+.TEX-A {
+  font-family: MJXZERO, MJXTEX-A;
+}
+
+.TEX-C {
+  font-family: MJXZERO, MJXTEX-C;
+}
+
+.TEX-CB {
+  font-family: MJXZERO, MJXTEX-CB;
+}
+
+.TEX-FR {
+  font-family: MJXZERO, MJXTEX-FR;
+}
+
+.TEX-FRB {
+  font-family: MJXZERO, MJXTEX-FRB;
+}
+
+.TEX-SS {
+  font-family: MJXZERO, MJXTEX-SS;
+}
+
+.TEX-SSB {
+  font-family: MJXZERO, MJXTEX-SSB;
+}
+
+.TEX-SSI {
+  font-family: MJXZERO, MJXTEX-SSI;
+}
+
+.TEX-SC {
+  font-family: MJXZERO, MJXTEX-SC;
+}
+
+.TEX-T {
+  font-family: MJXZERO, MJXTEX-T;
+}
+
+.TEX-V {
+  font-family: MJXZERO, MJXTEX-V;
+}
+
+.TEX-VB {
+  font-family: MJXZERO, MJXTEX-VB;
+}
+
+mjx-stretchy-v mjx-c, mjx-stretchy-h mjx-c {
+  font-family: MJXZERO, MJXTEX-S1, MJXTEX-S4, MJXTEX, MJXTEX-A ! important;
+}
+
+@font-face /* 0 */ {
+  font-family: MJXZERO;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Zero.woff") format("woff");
+}
+
+@font-face /* 1 */ {
+  font-family: MJXTEX;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff");
+}
+
+@font-face /* 2 */ {
+  font-family: MJXTEX-B;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Bold.woff") format("woff");
+}
+
+@font-face /* 3 */ {
+  font-family: MJXTEX-I;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff");
+}
+
+@font-face /* 4 */ {
+  font-family: MJXTEX-MI;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Italic.woff") format("woff");
+}
+
+@font-face /* 5 */ {
+  font-family: MJXTEX-BI;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-BoldItalic.woff") format("woff");
+}
+
+@font-face /* 6 */ {
+  font-family: MJXTEX-S1;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size1-Regular.woff") format("woff");
+}
+
+@font-face /* 7 */ {
+  font-family: MJXTEX-S2;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size2-Regular.woff") format("woff");
+}
+
+@font-face /* 8 */ {
+  font-family: MJXTEX-S3;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size3-Regular.woff") format("woff");
+}
+
+@font-face /* 9 */ {
+  font-family: MJXTEX-S4;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size4-Regular.woff") format("woff");
+}
+
+@font-face /* 10 */ {
+  font-family: MJXTEX-A;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_AMS-Regular.woff") format("woff");
+}
+
+@font-face /* 11 */ {
+  font-family: MJXTEX-C;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Regular.woff") format("woff");
+}
+
+@font-face /* 12 */ {
+  font-family: MJXTEX-CB;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Bold.woff") format("woff");
+}
+
+@font-face /* 13 */ {
+  font-family: MJXTEX-FR;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Fraktur-Regular.woff") format("woff");
+}
+
+@font-face /* 14 */ {
+  font-family: MJXTEX-FRB;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Fraktur-Bold.woff") format("woff");
+}
+
+@font-face /* 15 */ {
+  font-family: MJXTEX-SS;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_SansSerif-Regular.woff") format("woff");
+}
+
+@font-face /* 16 */ {
+  font-family: MJXTEX-SSB;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_SansSerif-Bold.woff") format("woff");
+}
+
+@font-face /* 17 */ {
+  font-family: MJXTEX-SSI;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_SansSerif-Italic.woff") format("woff");
+}
+
+@font-face /* 18 */ {
+  font-family: MJXTEX-SC;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Script-Regular.woff") format("woff");
+}
+
+@font-face /* 19 */ {
+  font-family: MJXTEX-T;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Typewriter-Regular.woff") format("woff");
+}
+
+@font-face /* 20 */ {
+  font-family: MJXTEX-V;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Vector-Regular.woff") format("woff");
+}
+
+@font-face /* 21 */ {
+  font-family: MJXTEX-VB;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Vector-Bold.woff") format("woff");
+}
+
+mjx-stretchy-v.mjx-c28 mjx-beg mjx-c::before {
+  content: "\239B";
+  padding: 1.154em 0.875em 0.655em 0;
+}
+
+mjx-stretchy-v.mjx-c28 mjx-ext mjx-c::before {
+  content: "\239C";
+  width: 0.875em;
+}
+
+mjx-stretchy-v.mjx-c28 mjx-end mjx-c::before {
+  content: "\239D";
+  padding: 1.165em 0.875em 0.644em 0;
+}
+
+mjx-stretchy-v.mjx-c28 > mjx-end {
+  margin-top: -1.809em;
+}
+
+mjx-stretchy-v.mjx-c28 > mjx-ext {
+  border-top-width: 1.779em;
+  border-bottom-width: 1.779em;
+}
+
+mjx-stretchy-v.mjx-c29 mjx-beg mjx-c::before {
+  content: "\239E";
+  padding: 1.154em 0.875em 0.655em 0;
+}
+
+mjx-stretchy-v.mjx-c29 mjx-ext mjx-c::before {
+  content: "\239F";
+  width: 0.875em;
+}
+
+mjx-stretchy-v.mjx-c29 mjx-end mjx-c::before {
+  content: "\23A0";
+  padding: 1.165em 0.875em 0.644em 0;
+}
+
+mjx-stretchy-v.mjx-c29 > mjx-end {
+  margin-top: -1.809em;
+}
+
+mjx-stretchy-v.mjx-c29 > mjx-ext {
+  border-top-width: 1.779em;
+  border-bottom-width: 1.779em;
+}
+
+mjx-c.mjx-c28.TEX-S3::before {
+  padding: 1.45em 0.736em 0.949em 0;
+  content: "(";
+}
+
+mjx-c.mjx-c31::before {
+  padding: 0.666em 0.5em 0 0;
+  content: "1";
+}
+
+mjx-c.mjx-c32::before {
+  padding: 0.666em 0.5em 0 0;
+  content: "2";
+}
+
+mjx-c.mjx-c33::before {
+  padding: 0.665em 0.5em 0.022em 0;
+  content: "3";
+}
+
+mjx-c.mjx-c36::before {
+  padding: 0.666em 0.5em 0.022em 0;
+  content: "6";
+}
+
+mjx-c.mjx-c29.TEX-S3::before {
+  padding: 1.45em 0.736em 0.949em 0;
+  content: ")";
+}
+
+mjx-c.mjx-c30::before {
+  padding: 0.666em 0.5em 0.022em 0;
+  content: "0";
+}
+
+mjx-c.mjx-c34::before {
+  padding: 0.677em 0.5em 0 0;
+  content: "4";
+}
+
+mjx-c.mjx-c35::before {
+  padding: 0.666em 0.5em 0.022em 0;
+  content: "5";
+}
+
+mjx-c.mjx-c37::before {
+  padding: 0.676em 0.5em 0.022em 0;
+  content: "7";
+}
+
+mjx-c.mjx-c38::before {
+  padding: 0.666em 0.5em 0.022em 0;
+  content: "8";
+}
+
+mjx-c.mjx-c39::before {
+  padding: 0.666em 0.5em 0.022em 0;
+  content: "9";
+}
+
+mjx-c.mjx-c1D44E.TEX-I::before {
+  padding: 0.441em 0.529em 0.01em 0;
+  content: "a";
+}
+</style></head>
+<body>
+<div class="container">
+    <h1>📊 HẠNG CỦA MA TRẬN</h1>
+    <div class="sub">✨ "Hạng là số chiều thực sự – đưa về bậc thang, đếm dòng khác không." – 20 câu trắc nghiệm DUYMT</div>
+    <div class="toolbar">
+        <div class="stats" id="statsPanel">📋 Đã trả lời: 0/20 &nbsp; | &nbsp; 🎯 Đúng: 0</div>
+        <div>
+            <button id="downloadBtn">💾 Tải file HTML về máy</button>
+            <button id="resetBtn" class="btn-reset">🔄 Làm lại tất cả</button>
+        </div>
+    </div>
+    <div id="questionsContainer"><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 1</span>
+                    <span class="q-level theory">Lý thuyết</span>
+                </div>
+                <div class="question-text">Hạng của ma trận là gì?</div>
+                <div class="options" id="options-0">
+                    
+                        <label class="option">
+                            <input type="radio" name="q0" value="0">
+                            <span>Số dòng khác 0 của ma trận</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q0" value="1">
+                            <span>Số chiều của không gian sinh bởi các vectơ dòng (hoặc cột)</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q0" value="2">
+                            <span>Số phần tử khác 0 của ma trận</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q0" value="3">
+                            <span>Giá trị lớn nhất trong ma trận</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-0"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 2</span>
+                    <span class="q-level theory">Lý thuyết</span>
+                </div>
+                <div class="question-text">Khẳng định nào sau đây LUÔN ĐÚNG với mọi ma trận A?</div>
+                <div class="options" id="options-1">
+                    
+                        <label class="option">
+                            <input type="radio" name="q1" value="0">
+                            <span>rank(A) = rank(A^T)</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q1" value="1">
+                            <span>rank(A) = số dòng của A</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q1" value="2">
+                            <span>rank(A) = số cột của A</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q1" value="3">
+                            <span>rank(A) = số phần tử ≠ 0</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-1"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 3</span>
+                    <span class="q-level theory">Lý thuyết</span>
+                </div>
+                <div class="question-text">Hệ phương trình tuyến tính Ax = b có nghiệm khi và chỉ khi:</div>
+                <div class="options" id="options-2">
+                    
+                        <label class="option">
+                            <input type="radio" name="q2" value="0">
+                            <span>rank(A) = số ẩn</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q2" value="1">
+                            <span>rank(A) = rank([A|b])</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q2" value="2">
+                            <span>det(A) ≠ 0</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q2" value="3">
+                            <span>rank(A) = 0</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-2"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 4</span>
+                    <span class="q-level theory">Lý thuyết</span>
+                </div>
+                <div class="question-text">Cho A là ma trận cỡ 4×7. Hạng lớn nhất có thể của A là:</div>
+                <div class="options" id="options-3">
+                    
+                        <label class="option">
+                            <input type="radio" name="q3" value="0">
+                            <span>7</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q3" value="1">
+                            <span>4</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q3" value="2">
+                            <span>11</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q3" value="3">
+                            <span>28</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-3"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 5</span>
+                    <span class="q-level theory">Lý thuyết</span>
+                </div>
+                <div class="question-text">Phép biến đổi sơ cấp nào sau đây KHÔNG làm thay đổi hạng?</div>
+                <div class="options" id="options-4">
+                    
+                        <label class="option">
+                            <input type="radio" name="q4" value="0">
+                            <span>Đổi chỗ hai dòng</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q4" value="1">
+                            <span>Nhân một dòng với số k≠0</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q4" value="2">
+                            <span>Cộng vào một dòng một bội của dòng khác</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q4" value="3">
+                            <span>Cả ba phép trên</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-4"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 6</span>
+                    <span class="q-level easy">Dễ</span>
+                </div>
+                <div class="question-text">Tìm hạng của ma trận $A = <mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" display="true" tabindex="0" ctxtmenu_counter="0" style="font-size: 113.1%; position: relative;"><mjx-math display="true" class="MJX-TEX" aria-hidden="true" style="margin-left: 0px; margin-right: 0px;"><mjx-mrow><mjx-mo class="mjx-s3"><mjx-c class="mjx-c28 TEX-S3"></mjx-c></mjx-mo><mjx-mtable style="min-width: 2em;"><mjx-table><mjx-itable><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c36"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr></mjx-itable></mjx-table></mjx-mtable><mjx-mo class="mjx-s3"><mjx-c class="mjx-c29 TEX-S3"></mjx-c></mjx-mo></mjx-mrow></mjx-math><mjx-assistive-mml unselectable="on" display="block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow data-mjx-texclass="INNER"><mo data-mjx-texclass="OPEN">(</mo><mtable columnspacing="1em" rowspacing="4pt"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>6</mn></mtd></mtr></mtable><mo data-mjx-texclass="CLOSE">)</mo></mrow></math></mjx-assistive-mml></mjx-container>$.</div>
+                <div class="options" id="options-5">
+                    
+                        <label class="option">
+                            <input type="radio" name="q5" value="0">
+                            <span>0</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q5" value="1">
+                            <span>1</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q5" value="2">
+                            <span>2</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q5" value="3">
+                            <span>3</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-5"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 7</span>
+                    <span class="q-level easy">Dễ</span>
+                </div>
+                <div class="question-text">Hạng của ma trận đơn vị $I_3$ là:</div>
+                <div class="options" id="options-6">
+                    
+                        <label class="option">
+                            <input type="radio" name="q6" value="0">
+                            <span>1</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q6" value="1">
+                            <span>2</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q6" value="2">
+                            <span>3</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q6" value="3">
+                            <span>0</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-6"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 8</span>
+                    <span class="q-level easy">Dễ</span>
+                </div>
+                <div class="question-text">Ma trận không cấp $4\times 4$ có hạng bằng:</div>
+                <div class="options" id="options-7">
+                    
+                        <label class="option">
+                            <input type="radio" name="q7" value="0">
+                            <span>4</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q7" value="1">
+                            <span>0</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q7" value="2">
+                            <span>1</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q7" value="3">
+                            <span>16</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-7"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 9</span>
+                    <span class="q-level easy">Dễ</span>
+                </div>
+                <div class="question-text">Cho $A = <mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" display="true" tabindex="0" ctxtmenu_counter="1" style="font-size: 113.1%; position: relative;"><mjx-math display="true" class="MJX-TEX" aria-hidden="true" style="margin-left: 0px; margin-right: 0px;"><mjx-mrow><mjx-mo class="mjx-n"><mjx-stretchy-v class="mjx-c28" style="height: 3.8em; vertical-align: -1.65em;"><mjx-beg><mjx-c></mjx-c></mjx-beg><mjx-ext><mjx-c></mjx-c></mjx-ext><mjx-end><mjx-c></mjx-c></mjx-end><mjx-mark></mjx-mark></mjx-stretchy-v></mjx-mo><mjx-mtable style="min-width: 3.5em;"><mjx-table><mjx-itable><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-right: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-top: 0.2em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding: 0.2em 0.5em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-top: 0.2em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c34"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-right: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr></mjx-itable></mjx-table></mjx-mtable><mjx-mo class="mjx-n"><mjx-stretchy-v class="mjx-c29" style="height: 3.8em; vertical-align: -1.65em;"><mjx-beg><mjx-c></mjx-c></mjx-beg><mjx-ext><mjx-c></mjx-c></mjx-ext><mjx-end><mjx-c></mjx-c></mjx-end><mjx-mark></mjx-mark></mjx-stretchy-v></mjx-mo></mjx-mrow></mjx-math><mjx-assistive-mml unselectable="on" display="block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow data-mjx-texclass="INNER"><mo data-mjx-texclass="OPEN">(</mo><mtable columnspacing="1em" rowspacing="4pt"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo data-mjx-texclass="CLOSE">)</mo></mrow></math></mjx-assistive-mml></mjx-container>$ (dạng bậc thang). Hạng của A là:</div>
+                <div class="options" id="options-8">
+                    
+                        <label class="option">
+                            <input type="radio" name="q8" value="0">
+                            <span>1</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q8" value="1">
+                            <span>2</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q8" value="2">
+                            <span>3</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q8" value="3">
+                            <span>0</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-8"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 10</span>
+                    <span class="q-level easy">Dễ</span>
+                </div>
+                <div class="question-text">Ma trận $A = <mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" display="true" tabindex="0" ctxtmenu_counter="2" style="font-size: 113.1%; position: relative;"><mjx-math display="true" class="MJX-TEX" aria-hidden="true" style="margin-left: 0px; margin-right: 0px;"><mjx-mrow><mjx-mo class="mjx-s3"><mjx-c class="mjx-c28 TEX-S3"></mjx-c></mjx-mo><mjx-mtable style="min-width: 3.5em;"><mjx-table><mjx-itable><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-right: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-right: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr></mjx-itable></mjx-table></mjx-mtable><mjx-mo class="mjx-s3"><mjx-c class="mjx-c29 TEX-S3"></mjx-c></mjx-mo></mjx-mrow></mjx-math><mjx-assistive-mml unselectable="on" display="block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow data-mjx-texclass="INNER"><mo data-mjx-texclass="OPEN">(</mo><mtable columnspacing="1em" rowspacing="4pt"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable><mo data-mjx-texclass="CLOSE">)</mo></mrow></math></mjx-assistive-mml></mjx-container>$ có hạng là:</div>
+                <div class="options" id="options-9">
+                    
+                        <label class="option">
+                            <input type="radio" name="q9" value="0">
+                            <span>1</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q9" value="1">
+                            <span>2</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q9" value="2">
+                            <span>3</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q9" value="3">
+                            <span>0</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-9"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 11</span>
+                    <span class="q-level medium">Trung bình</span>
+                </div>
+                <div class="question-text">Tìm hạng của $A = <mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" display="true" tabindex="0" ctxtmenu_counter="3" style="font-size: 113.1%; position: relative;"><mjx-math display="true" class="MJX-TEX" aria-hidden="true" style="margin-left: 0px; margin-right: 0px;"><mjx-mrow><mjx-mo class="mjx-n"><mjx-stretchy-v class="mjx-c28" style="height: 3.8em; vertical-align: -1.65em;"><mjx-beg><mjx-c></mjx-c></mjx-beg><mjx-ext><mjx-c></mjx-c></mjx-ext><mjx-end><mjx-c></mjx-c></mjx-end><mjx-mark></mjx-mark></mjx-stretchy-v></mjx-mo><mjx-mtable style="min-width: 3.5em;"><mjx-table><mjx-itable><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-right: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-top: 0.2em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding: 0.2em 0.5em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c34"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-top: 0.2em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-right: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr></mjx-itable></mjx-table></mjx-mtable><mjx-mo class="mjx-n"><mjx-stretchy-v class="mjx-c29" style="height: 3.8em; vertical-align: -1.65em;"><mjx-beg><mjx-c></mjx-c></mjx-beg><mjx-ext><mjx-c></mjx-c></mjx-ext><mjx-end><mjx-c></mjx-c></mjx-end><mjx-mark></mjx-mark></mjx-stretchy-v></mjx-mo></mjx-mrow></mjx-math><mjx-assistive-mml unselectable="on" display="block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow data-mjx-texclass="INNER"><mo data-mjx-texclass="OPEN">(</mo><mtable columnspacing="1em" rowspacing="4pt"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo data-mjx-texclass="CLOSE">)</mo></mrow></math></mjx-assistive-mml></mjx-container>$.</div>
+                <div class="options" id="options-10">
+                    
+                        <label class="option">
+                            <input type="radio" name="q10" value="0">
+                            <span>1</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q10" value="1">
+                            <span>2</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q10" value="2">
+                            <span>3</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q10" value="3">
+                            <span>0</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-10"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 12</span>
+                    <span class="q-level medium">Trung bình</span>
+                </div>
+                <div class="question-text">Cho $A = <mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" display="true" tabindex="0" ctxtmenu_counter="4" style="font-size: 113.1%; position: relative;"><mjx-math display="true" class="MJX-TEX" aria-hidden="true" style="margin-left: 0px; margin-right: 0px;"><mjx-mrow><mjx-mo class="mjx-n"><mjx-stretchy-v class="mjx-c28" style="height: 3.8em; vertical-align: -1.65em;"><mjx-beg><mjx-c></mjx-c></mjx-beg><mjx-ext><mjx-c></mjx-c></mjx-ext><mjx-end><mjx-c></mjx-c></mjx-end><mjx-mark></mjx-mark></mjx-stretchy-v></mjx-mo><mjx-mtable style="min-width: 3.5em;"><mjx-table><mjx-itable><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-right: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-top: 0.2em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding: 0.2em 0.5em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-top: 0.2em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-right: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr></mjx-itable></mjx-table></mjx-mtable><mjx-mo class="mjx-n"><mjx-stretchy-v class="mjx-c29" style="height: 3.8em; vertical-align: -1.65em;"><mjx-beg><mjx-c></mjx-c></mjx-beg><mjx-ext><mjx-c></mjx-c></mjx-ext><mjx-end><mjx-c></mjx-c></mjx-end><mjx-mark></mjx-mark></mjx-stretchy-v></mjx-mo></mjx-mrow></mjx-math><mjx-assistive-mml unselectable="on" display="block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow data-mjx-texclass="INNER"><mo data-mjx-texclass="OPEN">(</mo><mtable columnspacing="1em" rowspacing="4pt"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo data-mjx-texclass="CLOSE">)</mo></mrow></math></mjx-assistive-mml></mjx-container>$. Hạng của A là:</div>
+                <div class="options" id="options-11">
+                    
+                        <label class="option">
+                            <input type="radio" name="q11" value="0">
+                            <span>1</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q11" value="1">
+                            <span>2</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q11" value="2">
+                            <span>3</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q11" value="3">
+                            <span>0</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-11"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 13</span>
+                    <span class="q-level medium">Trung bình</span>
+                </div>
+                <div class="question-text">Hệ phương trình $Ax=b$ có A là ma trận 3×3 hạng 2, $[A|b]$ có hạng 3. Hệ đó:</div>
+                <div class="options" id="options-12">
+                    
+                        <label class="option">
+                            <input type="radio" name="q12" value="0">
+                            <span>Có nghiệm duy nhất</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q12" value="1">
+                            <span>Vô nghiệm</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q12" value="2">
+                            <span>Vô số nghiệm</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q12" value="3">
+                            <span>Có nghiệm với mọi b</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-12"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 14</span>
+                    <span class="q-level medium">Trung bình</span>
+                </div>
+                <div class="question-text">Ma trận $A = <mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" display="true" tabindex="0" ctxtmenu_counter="5" style="font-size: 113.1%; position: relative;"><mjx-math display="true" class="MJX-TEX" aria-hidden="true" style="margin-left: 0px; margin-right: 0px;"><mjx-mrow><mjx-mo class="mjx-n"><mjx-stretchy-v class="mjx-c28" style="height: 3.8em; vertical-align: -1.65em;"><mjx-beg><mjx-c></mjx-c></mjx-beg><mjx-ext><mjx-c></mjx-c></mjx-ext><mjx-end><mjx-c></mjx-c></mjx-end><mjx-mark></mjx-mark></mjx-stretchy-v></mjx-mo><mjx-mtable style="min-width: 3.5em;"><mjx-table><mjx-itable><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-right: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-top: 0.2em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c34"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding: 0.2em 0.5em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c35"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-top: 0.2em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c36"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c37"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-right: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c38"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c39"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr></mjx-itable></mjx-table></mjx-mtable><mjx-mo class="mjx-n"><mjx-stretchy-v class="mjx-c29" style="height: 3.8em; vertical-align: -1.65em;"><mjx-beg><mjx-c></mjx-c></mjx-beg><mjx-ext><mjx-c></mjx-c></mjx-ext><mjx-end><mjx-c></mjx-c></mjx-end><mjx-mark></mjx-mark></mjx-stretchy-v></mjx-mo></mjx-mrow></mjx-math><mjx-assistive-mml unselectable="on" display="block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow data-mjx-texclass="INNER"><mo data-mjx-texclass="OPEN">(</mo><mtable columnspacing="1em" rowspacing="4pt"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>6</mn></mtd></mtr><mtr><mtd><mn>7</mn></mtd><mtd><mn>8</mn></mtd><mtd><mn>9</mn></mtd></mtr></mtable><mo data-mjx-texclass="CLOSE">)</mo></mrow></math></mjx-assistive-mml></mjx-container>$ có hạng bằng:</div>
+                <div class="options" id="options-13">
+                    
+                        <label class="option">
+                            <input type="radio" name="q13" value="0">
+                            <span>1</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q13" value="1">
+                            <span>2</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q13" value="2">
+                            <span>3</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q13" value="3">
+                            <span>0</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-13"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 15</span>
+                    <span class="q-level medium">Trung bình</span>
+                </div>
+                <div class="question-text">Với $A = <mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" display="true" tabindex="0" ctxtmenu_counter="6" style="font-size: 113.1%; position: relative;"><mjx-math display="true" class="MJX-TEX" aria-hidden="true" style="margin-left: 0px; margin-right: 0px;"><mjx-mrow><mjx-mo class="mjx-n"><mjx-stretchy-v class="mjx-c28" style="height: 3.8em; vertical-align: -1.65em;"><mjx-beg><mjx-c></mjx-c></mjx-beg><mjx-ext><mjx-c></mjx-c></mjx-ext><mjx-end><mjx-c></mjx-c></mjx-end><mjx-mark></mjx-mark></mjx-stretchy-v></mjx-mo><mjx-mtable style="min-width: 3.5em;"><mjx-table><mjx-itable><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-right: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-top: 0.2em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding: 0.2em 0.5em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-top: 0.2em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-right: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr></mjx-itable></mjx-table></mjx-mtable><mjx-mo class="mjx-n"><mjx-stretchy-v class="mjx-c29" style="height: 3.8em; vertical-align: -1.65em;"><mjx-beg><mjx-c></mjx-c></mjx-beg><mjx-ext><mjx-c></mjx-c></mjx-ext><mjx-end><mjx-c></mjx-c></mjx-end><mjx-mark></mjx-mark></mjx-stretchy-v></mjx-mo></mjx-mrow></mjx-math><mjx-assistive-mml unselectable="on" display="block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow data-mjx-texclass="INNER"><mo data-mjx-texclass="OPEN">(</mo><mtable columnspacing="1em" rowspacing="4pt"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo data-mjx-texclass="CLOSE">)</mo></mrow></math></mjx-assistive-mml></mjx-container>$, hạng của A là:</div>
+                <div class="options" id="options-14">
+                    
+                        <label class="option">
+                            <input type="radio" name="q14" value="0">
+                            <span>1</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q14" value="1">
+                            <span>2</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q14" value="2">
+                            <span>3</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q14" value="3">
+                            <span>0</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-14"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 16</span>
+                    <span class="q-level hard">Khó</span>
+                </div>
+                <div class="question-text">Cho $A$ là ma trận $3\times 5$ có hạng 3, $B$ là $5\times 4$ có hạng 4. Hạng của $AB$ có thể là:</div>
+                <div class="options" id="options-15">
+                    
+                        <label class="option">
+                            <input type="radio" name="q15" value="0">
+                            <span>4</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q15" value="1">
+                            <span>3</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q15" value="2">
+                            <span>5</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q15" value="3">
+                            <span>2</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-15"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 17</span>
+                    <span class="q-level hard">Khó</span>
+                </div>
+                <div class="question-text">Ma trận vuông cấp $n$ có định thức bằng 0. Khi đó hạng của nó:</div>
+                <div class="options" id="options-16">
+                    
+                        <label class="option">
+                            <input type="radio" name="q16" value="0">
+                            <span>Bằng n</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q16" value="1">
+                            <span>Nhỏ hơn n</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q16" value="2">
+                            <span>Lớn hơn n</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q16" value="3">
+                            <span>Bằng 0</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-16"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 18</span>
+                    <span class="q-level hard">Khó</span>
+                </div>
+                <div class="question-text">Cho $A = <mjx-container class="MathJax CtxtMenu_Attached_0" jax="CHTML" display="true" tabindex="0" ctxtmenu_counter="7" style="font-size: 113.1%; position: relative;"><mjx-math display="true" class="MJX-TEX" aria-hidden="true" style="margin-left: 0px; margin-right: 0px;"><mjx-mrow><mjx-mo class="mjx-n"><mjx-stretchy-v class="mjx-c28" style="height: 3.8em; vertical-align: -1.65em;"><mjx-beg><mjx-c></mjx-c></mjx-beg><mjx-ext><mjx-c></mjx-c></mjx-ext><mjx-end><mjx-c></mjx-c></mjx-end><mjx-mark></mjx-mark></mjx-stretchy-v></mjx-mo><mjx-mtable style="min-width: 3.587em;"><mjx-table><mjx-itable><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-right: 0.5em; padding-bottom: 0.2em;"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44E TEX-I"></mjx-c></mjx-mi><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-top: 0.2em; padding-bottom: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding: 0.2em 0.5em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-top: 0.2em; padding-bottom: 0.2em;"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44E TEX-I"></mjx-c></mjx-mi><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr><mjx-mtr><mjx-mtd style="padding-right: 0.5em; padding-top: 0.2em;"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44E TEX-I"></mjx-c></mjx-mi><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-right: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd><mjx-mtd style="padding-left: 0.5em; padding-top: 0.2em;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-tstrut></mjx-tstrut></mjx-mtd></mjx-mtr></mjx-itable></mjx-table></mjx-mtable><mjx-mo class="mjx-n"><mjx-stretchy-v class="mjx-c29" style="height: 3.8em; vertical-align: -1.65em;"><mjx-beg><mjx-c></mjx-c></mjx-beg><mjx-ext><mjx-c></mjx-c></mjx-ext><mjx-end><mjx-c></mjx-c></mjx-end><mjx-mark></mjx-mark></mjx-stretchy-v></mjx-mo></mjx-mrow></mjx-math><mjx-assistive-mml unselectable="on" display="block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow data-mjx-texclass="INNER"><mo data-mjx-texclass="OPEN">(</mo><mtable columnspacing="1em" rowspacing="4pt"><mtr><mtd><mn>1</mn></mtd><mtd><mi>a</mi></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mi>a</mi></mtd></mtr><mtr><mtd><mi>a</mi></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo data-mjx-texclass="CLOSE">)</mo></mrow></math></mjx-assistive-mml></mjx-container>$. Với giá trị nào của $a$ thì hạng của A bằng 2?</div>
+                <div class="options" id="options-17">
+                    
+                        <label class="option">
+                            <input type="radio" name="q17" value="0">
+                            <span>a=0</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q17" value="1">
+                            <span>a=1</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q17" value="2">
+                            <span>a=-1</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q17" value="3">
+                            <span>a=2</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-17"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 19</span>
+                    <span class="q-level hard">Khó</span>
+                </div>
+                <div class="question-text">Trong phân tích SVD, ma trận xấp xỉ hạng $r$ thấp được dùng để:</div>
+                <div class="options" id="options-18">
+                    
+                        <label class="option">
+                            <input type="radio" name="q18" value="0">
+                            <span>Tăng chiều dữ liệu</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q18" value="1">
+                            <span>Nén dữ liệu và khử nhiễu</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q18" value="2">
+                            <span>Tạo ma trận đơn vị</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q18" value="3">
+                            <span>Làm giàu thông tin</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-18"></div>
+            </div><div class="question-card">
+                <div class="question-header">
+                    <span class="q-num">Câu 20</span>
+                    <span class="q-level hard">Khó</span>
+                </div>
+                <div class="question-text">Ma trận ngẫu nhiên cỡ $10\times 10$ với các phần tử độc lập, phân bố liên tục. Hạng của nó hầu như chắc chắn bằng:</div>
+                <div class="options" id="options-19">
+                    
+                        <label class="option">
+                            <input type="radio" name="q19" value="0">
+                            <span>0</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q19" value="1">
+                            <span>5</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q19" value="2">
+                            <span>9</span>
+                        </label>
+                    
+                        <label class="option">
+                            <input type="radio" name="q19" value="3">
+                            <span>10</span>
+                        </label>
+                    
+                </div>
+                <div class="feedback" id="feedback-19"></div>
+            </div></div>
+    <footer>📐 MathJax hiển thị công thức. Mỗi câu đều có giải thích + mẹo nhanh. Đúng ✅ – Sai ❌</footer>
+</div>
+
+<script>
+    // -------------------- 20 CÂU HỎI TRẮC NGHIỆM: 5 lý thuyết + 15 bài tập (5 dễ,5 tb,5 khó) --------------------
+    const questions = [
+        // LÝ THUYẾT (5 câu)
+        { text: "Hạng của ma trận là gì?",
+          options: ["Số dòng khác 0 của ma trận", "Số chiều của không gian sinh bởi các vectơ dòng (hoặc cột)", "Số phần tử khác 0 của ma trận", "Giá trị lớn nhất trong ma trận"],
+          correct: 1, level: "theory", explanation: "Hạng là số vectơ dòng (cột) độc lập tuyến tính tối đa, tức số chiều của không gian dòng/cột.", tip: "Đừng nhầm với số dòng khác 0 – chỉ đúng sau khi đưa về bậc thang." },
+        { text: "Khẳng định nào sau đây LUÔN ĐÚNG với mọi ma trận A?",
+          options: ["rank(A) = rank(A^T)", "rank(A) = số dòng của A", "rank(A) = số cột của A", "rank(A) = số phần tử ≠ 0"],
+          correct: 0, level: "theory", explanation: "Hạng của ma trận bằng hạng của ma trận chuyển vị (hạng dòng = hạng cột).", tip: "rank(A)=rank(A^T) là một định lý cơ bản." },
+        { text: "Hệ phương trình tuyến tính Ax = b có nghiệm khi và chỉ khi:",
+          options: ["rank(A) = số ẩn", "rank(A) = rank([A|b])", "det(A) ≠ 0", "rank(A) = 0"],
+          correct: 1, level: "theory", explanation: "Định lý Kronecker–Capelli: hệ có nghiệm ⇔ hạng ma trận hệ số bằng hạng ma trận bổ sung.", tip: "Nhớ: 'Hạng bằng nhau thì có lời'." },
+        { text: "Cho A là ma trận cỡ 4×7. Hạng lớn nhất có thể của A là:",
+          options: ["7", "4", "11", "28"],
+          correct: 1, level: "theory", explanation: "rank(A) ≤ min(số dòng, số cột) = min(4,7)=4.", tip: "Hạng không thể vượt quá số dòng và số cột." },
+        { text: "Phép biến đổi sơ cấp nào sau đây KHÔNG làm thay đổi hạng?",
+          options: ["Đổi chỗ hai dòng", "Nhân một dòng với số k≠0", "Cộng vào một dòng một bội của dòng khác", "Cả ba phép trên"],
+          correct: 3, level: "theory", explanation: "Mọi phép biến đổi sơ cấp trên dòng (và cột) đều bảo toàn không gian dòng, do đó bảo toàn hạng.", tip: "Biến đổi sơ cấp giữ nguyên hạng – dùng để đưa về dạng bậc thang." },
+        
+        // BÀI TẬP DỄ (5 câu)
+        { text: "Tìm hạng của ma trận $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 6 \\end{pmatrix}$.",
+          options: ["0", "1", "2", "3"],
+          correct: 1, level: "easy", explanation: "Dòng 2 = 3×dòng 1 → chỉ có 1 dòng độc lập → hạng = 1.", tip: "Phát hiện tỉ lệ giữa các dòng: nếu dòng này là bội của dòng kia, hạng giảm." },
+        { text: "Hạng của ma trận đơn vị $I_3$ là:",
+          options: ["1", "2", "3", "0"],
+          correct: 2, level: "easy", explanation: "Ba dòng độc lập tuyến tính → hạng = 3.", tip: "Ma trận đơn vị cấp n có hạng n." },
+        { text: "Ma trận không cấp $4\\times 4$ có hạng bằng:",
+          options: ["4", "0", "1", "16"],
+          correct: 1, level: "easy", explanation: "Mọi dòng đều bằng 0 → không gian dòng chỉ gồm vectơ 0 → hạng 0.", tip: "Hạng của ma trận không luôn bằng 0." },
+        { text: "Cho $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 1 & 4 \\\\ 0 & 0 & 0 \\end{pmatrix}$ (dạng bậc thang). Hạng của A là:",
+          options: ["1", "2", "3", "0"],
+          correct: 1, level: "easy", explanation: "Có hai dòng khác không → hạng = 2.", tip: "Trong dạng bậc thang, số dòng khác không chính là hạng." },
+        { text: "Ma trận $A = \\begin{pmatrix} 1 & 0 & 2 \\\\ 0 & 1 & 3 \\end{pmatrix}$ có hạng là:",
+          options: ["1", "2", "3", "0"],
+          correct: 1, level: "easy", explanation: "Hai dòng độc lập (không tỉ lệ) → hạng = 2.", tip: "Với ma trận 2×3, hạng tối đa là 2." },
+        
+        // BÀI TẬP TRUNG BÌNH (5 câu)
+        { text: "Tìm hạng của $A = \\begin{pmatrix} 1 & 2 & 1 \\\\ 2 & 4 & 2 \\\\ 1 & 1 & 1 \\end{pmatrix}$.",
+          options: ["1", "2", "3", "0"],
+          correct: 1, level: "medium", explanation: "Dòng 2 = 2×dòng1; dòng3 không là tổ hợp của dòng1? Kiểm tra: dòng1 và dòng3 độc lập. Vậy hạng = 2.", tip: "Đưa về bậc thang: $d_2-2d_1, d_3-d_1$ được hai dòng khác 0." },
+        { text: "Cho $A = \\begin{pmatrix} 1 & 0 & 1 \\\\ 0 & 1 & 1 \\\\ 1 & 1 & 2 \\end{pmatrix}$. Hạng của A là:",
+          options: ["1", "2", "3", "0"],
+          correct: 1, level: "medium", explanation: "Dòng 3 = dòng1 + dòng2 ⇒ phụ thuộc; hai dòng đầu độc lập → hạng = 2.", tip: "Phát hiện tổ hợp tuyến tính: dòng3 = dòng1 + dòng2." },
+        { text: "Hệ phương trình $Ax=b$ có A là ma trận 3×3 hạng 2, $[A|b]$ có hạng 3. Hệ đó:",
+          options: ["Có nghiệm duy nhất", "Vô nghiệm", "Vô số nghiệm", "Có nghiệm với mọi b"],
+          correct: 1, level: "medium", explanation: "rank(A)=2 ≠ rank([A|b])=3 → vô nghiệm (Kronecker–Capelli).", tip: "Hạng khác nhau là vô nghiệm." },
+        { text: "Ma trận $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 9 \\end{pmatrix}$ có hạng bằng:",
+          options: ["1", "2", "3", "0"],
+          correct: 1, level: "medium", explanation: "Các dòng phụ thuộc: dòng3 = 2×dòng2 - dòng1, hoặc tính det=0 và có định thức con cấp 2 khác 0 → hạng 2.", tip: "Ma trận này có hạng 2 vì các dòng là cấp số cộng." },
+        { text: "Với $A = \\begin{pmatrix} 1 & 2 & 0 \\\\ 0 & 1 & 3 \\\\ 0 & 0 & 0 \\end{pmatrix}$, hạng của A là:",
+          options: ["1", "2", "3", "0"],
+          correct: 1, level: "medium", explanation: "Đã ở dạng bậc thang, hai dòng khác không → hạng 2.", tip: "Dạng bậc thang: dòng 1,2 có phần tử dẫn đầu." },
+        
+        // BÀI TẬP KHÓ (5 câu)
+        { text: "Cho $A$ là ma trận $3\\times 5$ có hạng 3, $B$ là $5\\times 4$ có hạng 4. Hạng của $AB$ có thể là:",
+          options: ["4", "3", "5", "2"],
+          correct: 1, level: "hard", explanation: "rank(AB) ≤ min(rank(A), rank(B)) = min(3,4)=3, và có thể đạt 3 (chọn A,B thích hợp).", tip: "Hạng của tích ≤ hạng từng ma trận." },
+        { text: "Ma trận vuông cấp $n$ có định thức bằng 0. Khi đó hạng của nó:",
+          options: ["Bằng n", "Nhỏ hơn n", "Lớn hơn n", "Bằng 0"],
+          correct: 1, level: "hard", explanation: "det=0 ⇒ các dòng phụ thuộc tuyến tính ⇒ rank < n.", tip: "Ma trận suy biến có hạng nhỏ hơn cấp." },
+        { text: "Cho $A = \\begin{pmatrix} 1 & a & 0 \\\\ 0 & 1 & a \\\\ a & 0 & 1 \\end{pmatrix}$. Với giá trị nào của $a$ thì hạng của A bằng 2?",
+          options: ["a=0", "a=1", "a=-1", "a=2"],
+          correct: 2, level: "hard", explanation: "Tính det: det = 1·(1·1 - a·0) - a·(0·1 - a·a) + 0 = 1 + a^3. det=0 ⇒ a^3 = -1 ⇒ a=-1. Khi a=-1, kiểm tra có định thức con cấp 2 khác 0 → hạng 2.", tip: "Giải det=0 tìm a, thử lại." },
+        { text: "Trong phân tích SVD, ma trận xấp xỉ hạng $r$ thấp được dùng để:",
+          options: ["Tăng chiều dữ liệu", "Nén dữ liệu và khử nhiễu", "Tạo ma trận đơn vị", "Làm giàu thông tin"],
+          correct: 1, level: "hard", explanation: "SVD xấp xỉ hạng r thấp (low-rank approximation) giúp nén, giảm nhiễu, trích đặc trưng.", tip: "PCA cũng dựa trên xấp xỉ hạng thấp." },
+        { text: "Ma trận ngẫu nhiên cỡ $10\\times 10$ với các phần tử độc lập, phân bố liên tục. Hạng của nó hầu như chắc chắn bằng:",
+          options: ["0", "5", "9", "10"],
+          correct: 3, level: "hard", explanation: "Với xác suất 1, các dòng độc lập tuyến tính → hạng tối đa = 10.", tip: "Ma trận ngẫu nhiên 'tổng quát' có hạng bằng min(m,n)." }
+    ];
+
+    let userAnswers = new Array(20).fill(null);
+    
+    function renderQuestions() {
+        const container = document.getElementById('questionsContainer');
+        container.innerHTML = '';
+        questions.forEach((q, idx) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question-card';
+            let levelClass = '';
+            if (q.level === 'theory') levelClass = 'theory';
+            else if (q.level === 'easy') levelClass = 'easy';
+            else if (q.level === 'medium') levelClass = 'medium';
+            else if (q.level === 'hard') levelClass = 'hard';
+            const levelText = { theory:'Lý thuyết', easy:'Dễ', medium:'Trung bình', hard:'Khó' }[q.level];
+            qDiv.innerHTML = `
+                <div class="question-header">
+                    <span class="q-num">Câu ${idx+1}</span>
+                    <span class="q-level ${levelClass}">${levelText}</span>
+                </div>
+                <div class="question-text">${q.text}</div>
+                <div class="options" id="options-${idx}">
+                    ${q.options.map((opt, optIdx) => `
+                        <label class="option">
+                            <input type="radio" name="q${idx}" value="${optIdx}">
+                            <span>${opt}</span>
+                        </label>
+                    `).join('')}
+                </div>
+                <div class="feedback" id="feedback-${idx}"></div>
+            `;
+            container.appendChild(qDiv);
+            
+            const radios = qDiv.querySelectorAll(`input[name="q${idx}"]`);
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const selectedVal = parseInt(e.target.value);
+                    userAnswers[idx] = selectedVal;
+                    checkAndDisplay(idx, selectedVal);
+                    updateStats();
+                });
+            });
+            if (userAnswers[idx] !== null) {
+                // đánh dấu radio đã chọn
+                const radioToCheck = qDiv.querySelector(`input[name="q${idx}"][value="${userAnswers[idx]}"]`);
+                if (radioToCheck) radioToCheck.checked = true;
+                checkAndDisplay(idx, userAnswers[idx]);
+            }
+        });
+        updateStats();
+        MathJax.typesetPromise();
+    }
+    
+    function checkAndDisplay(qIndex, selected) {
+        const q = questions[qIndex];
+        const isCorrect = (selected === q.correct);
+        const feedbackDiv = document.getElementById(`feedback-${qIndex}`);
+        if (!feedbackDiv) return;
+        const correctLetter = String.fromCharCode(65 + q.correct);
+        const correctAnswerText = q.options[q.correct];
+        feedbackDiv.className = `feedback ${isCorrect ? 'correct' : 'wrong'}`;
+        feedbackDiv.innerHTML = `
+            <div><span class="ans">${isCorrect ? '✅ Đúng!' : '❌ Sai!'}</span> &nbsp; Đáp án đúng: <strong>${correctLetter}. ${correctAnswerText}</strong></div>
+            <div>📖 <strong>Giải thích:</strong> ${q.explanation}</div>
+            <div class="tip">💡 <strong>Mẹo làm nhanh:</strong> ${q.tip}</div>
+        `;
+    }
+    
+    function updateStats() {
+        let answered = userAnswers.filter(a => a !== null).length;
+        let correctCount = 0;
+        for (let i=0; i<questions.length; i++) {
+            if (userAnswers[i] !== null && userAnswers[i] === questions[i].correct) correctCount++;
+        }
+        const statsDiv = document.getElementById('statsPanel');
+        statsDiv.innerHTML = `📋 Đã trả lời: ${answered}/${questions.length} &nbsp; | &nbsp; 🎯 Đúng: ${correctCount}`;
+    }
+    
+    function resetAll() {
+        userAnswers = new Array(20).fill(null);
+        renderQuestions();
+    }
+    
+    function downloadHTML() {
+        const htmlContent = document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], {type: 'text/html'});
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        link.href = url;
+        link.download = 'trac_nghiem_hang_ma_tran.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    }
+    
+    document.getElementById('resetBtn').addEventListener('click', resetAll);
+    document.getElementById('downloadBtn').addEventListener('click', downloadHTML);
+    
+    renderQuestions();
+</script>
+
+</body></html>
